@@ -872,7 +872,7 @@ function resetProgress(){
 
 /* ---------- 3D plaza ---------- */
 var threeOK = false, renderer = null, scene = null, camera = null, avatar = null, clock3 = null;
-var camYaw = 0, camPitch = 0.35, keys = {}, buildings = [], clouds = [], waterDisc = null;
+var camYaw = 0, camPitch = 0.22, keys = {}, buildings = [], clouds = [], waterDisc = null;
 var AVATAR_SPEED = 7;
 
 function makeSignTexture(line1, line2, bg){
@@ -936,7 +936,7 @@ function init3D(){
   light.position.set(20, 30, 10);
   scene.add(light);
   scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-  var ground = new THREE.Mesh(new THREE.PlaneGeometry(70,70), new THREE.MeshLambertMaterial({color:0xe8c98a}));
+  var ground = new THREE.Mesh(new THREE.PlaneGeometry(300,300), new THREE.MeshLambertMaterial({color:0xe8c98a}));
   ground.rotation.x = -Math.PI/2;
   scene.add(ground);
   var plaza = new THREE.Mesh(new THREE.CylinderGeometry(15,15,0.3,40), new THREE.MeshLambertMaterial({color:0xd7a86e}));
@@ -1060,10 +1060,10 @@ function animate3D(){
     if(r > 24){ avatar.position.x *= 24/r; avatar.position.z *= 24/r; }
     avatar.rotation.y = Math.atan2(wx, wz);
   }
-  var cd = 9;
+  var cd = 6.5;
   var cx = avatar.position.x + Math.sin(camYaw)*cd*Math.cos(camPitch);
   var cz = avatar.position.z + Math.cos(camYaw)*cd*Math.cos(camPitch);
-  var cy = 3 + Math.sin(camPitch)*cd;
+  var cy = 2 + Math.sin(camPitch)*cd;
   camera.position.set(cx, cy, cz);
   camera.lookAt(avatar.position.x, 1.4, avatar.position.z);
   if(waterDisc) waterDisc.rotation.y = t*0.4;
